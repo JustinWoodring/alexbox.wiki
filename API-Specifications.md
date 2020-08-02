@@ -1,7 +1,32 @@
+# Config Controller
+
+## GET
+
+### `/config`
+**Description:**
+Responds with some of the values from the alexbox configuration file.
+
+| Name | Format | Description |
+|---|---|---|
+|`ui_name` | String | The name displayed in the top left corner of the UI. |
+|`ui_logo` | String | The file name of logo to be displayed in the top left corner of the UI. Logo should be stored in top-level of the static_files so it can be accessed at `/file_name_here.extension` |
+
+**Sample Response:**
+```
+{
+  "ui_name": "AlexBox",
+  "ui_logo": "logo.png"
+}
+```
+
+# Playnow Controller
+
+# Tile Controller
+
 ## GET
 
 ### `/tile`
-**Description**
+**Description:**
 Responds with a javascript array of all the tiles. 
 
 | Name | Format | Description |
@@ -77,4 +102,31 @@ Responds with the tile that should currently be playing.
   "duration": 2,
   "systemTime": "16:20"
 }
+```
+
+## DELETE
+
+### `/tile`
+**Description:**
+Deletes the tile with associated id provided.
+
+| Name | Format | Description |
+|---|---|---|
+|`id` | Integer | The id of the tile. |
+
+**Sample request:**
+```
+[
+  {
+    "id": "1"
+  },
+  {
+    "id": "3"
+  }
+]
+```
+
+**Sample response:**
+```
+"Deleted something, maybe?"
 ```
