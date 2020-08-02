@@ -21,6 +21,28 @@ Responds with some of the values from the alexbox configuration file.
 
 # Playnow Controller
 
+## POST
+
+### `/playnow`
+**Description:**
+Runs the provided command immediately without looking at database at all.
+
+| Name | Format | Description |
+|---|---|---|
+|`command` | String | The command to be run. |
+
+**Sample request:**
+```
+{
+  "command": "echo 'hello'"
+}
+```
+
+**Sample response:**
+```
+"Here goes nothing."
+```
+
 # Tile Controller
 
 ## GET
