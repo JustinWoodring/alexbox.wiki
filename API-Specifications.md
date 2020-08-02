@@ -1,0 +1,80 @@
+## GET
+
+### `/tile`
+**Description**
+Responds with a javascript array of all the tiles. 
+
+| Name | Format | Description |
+|---|---|---|
+|`id` | Integer | The id of the tile. |
+|`title` | String | Title to be displayed. |
+| `mpv` | String | Usually an mpv command is stored here but its not validated.|
+| `prempv` | String | Stores a command to be run before mpv command. **maybe removed** |
+| `postmpv` | String | Stores a command to be run after mpv command. **maybe removed** |
+| `loopmpv` | `yes` or `no` | Should mpv command be looped if it ends before duration. **maybe removed** |
+| `shufflempv` | `yes` or `no` | Should mpv shuffle playback of a directory or something. **maybe removed** |
+| `day` | `0` through `6` | Day on which the show is to be played. |
+| `time` | `0` through `23.5` | Start time. Ones and Tenths places denote hour and half-hour respectively. Tenths place holds .0 and .5. |
+| `duration` | `0` through `23.5` | Duration of tile. Ones and Tenths places denote hour and half-hour respectively. Tenths place holds .0 and .5. |
+| `color` | `1-5` | Color of the tile. Used for grouping. Actual color determined by front-end CSS. | 
+
+**Sample response:**
+```
+[
+  {
+    "id": 1,
+    "title": "The Russians are Coming, The Russians are Coming",
+    "mpv": "Run the russians are coming!!!!!!!!!",
+    "prempv": "",
+    "postmpv": "",
+    "loopmpv": "no",
+    "shufflempv": "no",
+    "day": 3,
+    "time": 12,
+    "duration": 3,
+    "color": 1
+  },
+  {
+    "id": 2,
+    "title": "NASA LIVE",
+    "mpv": "NASSSAAA!!!",
+    "prempv": "",
+    "postmpv": "",
+    "loopmpv": "no",
+    "shufflempv": "no",
+    "day": 6,
+    "time": 0,
+    "duration": 7,
+    "color": 1
+  },
+]
+```
+
+### `/tile/current`
+**Description**
+Responds with the tile that should currently be playing.
+
+| Name | Format | Description |
+|---|---|---|
+|`id` | Integer | The id of the tile. |
+|`title` | String | Title to be displayed. |
+| `mpv` | String | Usually an mpv command is stored here but its not validated.|
+| `time` | `0` through `23.5` | Start time. Ones and Tenths places denote hour and half-hour respectively. Tenths place holds .0 and .5. |
+| `duration` | `0` through `23.5` | Duration of tile. Ones and Tenths places denote hour and half-hour respectively. Tenths place holds .0 and .5. |
+| `systemTime` | `00:00` through `23:59` | Current system time. Useful for determining when something else should be coming on soon. |
+
+**Sample responses:**
+1. Null response if nothing is playing.
+```
+```
+2. Sample if something is playing.
+```
+{
+  "id": 4,
+  "title": "Streets of Fire",
+  "mpv": "I bet you've never heard of this movie!",
+  "time": 16,
+  "duration": 2,
+  "systemTime": "16:20"
+}
+```
