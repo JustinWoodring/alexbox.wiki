@@ -4,7 +4,7 @@
 
 * [API Specifications](https://github.com/Booglejr/alexbox/wiki/API-Specifications)
 * [Building](https://github.com/Booglejr/alexbox/wiki/Building-Alexbox)
-* Database Specifications *to be done*
+* [Database Specifications](https://github.com/Booglejr/alexbox/wiki/Database-Specifications)
 * Server Configuration *to be done*
 
 ## About Alexbox
